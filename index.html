@@ -1,22 +1,521 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Akilarasu P — solutions delivery, implementation and business analysis.">
   <title>Akilarasu P | Solutions Delivery</title>
   <style>
-    :root{color-scheme:dark;--bg:#10151a;--panel:#192129;--text:#f4f4ee;--muted:#b2bec3;--accent:#c4f078;--line:#34414a}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 system-ui,-apple-system,'Segoe UI',sans-serif}a{color:inherit} .wrap{width:min(1120px,calc(100% - 40px));margin:auto}header{border-bottom:1px solid var(--line)}nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px} .brand{text-decoration:none;font-weight:750;letter-spacing:.04em}.brand span{color:var(--accent)}.links{display:flex;align-items:center;gap:26px}.links a{text-decoration:none;color:var(--muted);font-size:.94rem}.links a:hover,.links a:focus-visible{color:var(--accent)}.hero{display:grid;grid-template-columns:1.4fr .7fr;gap:70px;align-items:center;padding:100px 0 110px}.eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(3rem,7vw,5.7rem);line-height:1.04;letter-spacing:-.055em;margin:18px 0 25px}h1 em{font-style:normal;color:var(--accent)}.lead{font-size:1.2rem;color:var(--muted);max-width:610px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}.button{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border:1px solid var(--line);border-radius:6px;text-decoration:none;font-weight:650}.button.primary{background:var(--accent);color:#101710;border-color:var(--accent)}.button:hover{filter:brightness(1.12)}.portrait{position:relative}.portrait img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center;border-radius:6px}.portrait small{display:block;color:var(--muted);margin-top:12px}.strip{border-block:1px solid var(--line);padding:24px 0;color:var(--muted);display:flex;flex-wrap:wrap;gap:15px 40px}.strip strong{color:var(--text)}section{padding:90px 0;border-bottom:1px solid var(--line);scroll-margin-top:20px}.section-head{display:grid;grid-template-columns:1fr 1.5fr;gap:35px;margin-bottom:42px}.section-head h2{font-size:clamp(2rem,4vw,3.3rem);line-height:1.1;letter-spacing:-.04em;margin:10px 0}.section-head p{color:var(--muted);max-width:600px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:28px}.card h3{font-size:1.3rem;line-height:1.3;margin:12px 0}.card p,.card li{color:var(--muted)}.card p:last-child{margin-bottom:0}.tag{color:var(--accent);font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.timeline{border-top:1px solid var(--line)}.role{display:grid;grid-template-columns:1fr 2fr;gap:40px;padding:32px 0;border-bottom:1px solid var(--line)}.role h3{margin:0 0 4px}.role p{color:var(--muted);margin:0}.role ul{margin:0;padding-left:20px;color:var(--muted)}.role li+li{margin-top:9px}.skills{display:flex;flex-wrap:wrap;gap:10px}.skills span{border:1px solid var(--line);padding:9px 14px;border-radius:5px;color:#dce3df}.contact{background:var(--accent);color:#111a10;border-radius:10px;padding:50px;display:flex;justify-content:space-between;align-items:center;gap:30px}.contact h2{font-size:clamp(2rem,4vw,3.5rem);line-height:1.1;margin:0 0 12px;letter-spacing:-.04em}.contact p{margin:0}.contact .button{background:#152019;color:white;border-color:#152019}.contact .button.secondary{background:transparent;color:#152019}footer{padding:30px 0;color:var(--muted);font-size:.9rem}.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}:focus-visible{outline:3px solid #fff;outline-offset:4px}@media(max-width:720px){nav{padding:18px 0;align-items:flex-start;flex-direction:column;gap:12px}.links{gap:16px;flex-wrap:wrap}.hero{grid-template-columns:1fr;padding:60px 0;gap:38px}.portrait{max-width:320px}.portrait img{aspect-ratio:1/1}.section-head,.role{grid-template-columns:1fr;gap:15px}.grid{grid-template-columns:1fr}section{padding:65px 0}.contact{padding:30px;align-items:flex-start;flex-direction:column}}
+    :root {
+      color-scheme: dark;
+      --bg: #10151a;
+      --panel: #192129;
+      --text: #f4f4ee;
+      --muted: #b2bec3;
+      --accent: #c4f078;
+      --line: #34414a
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.7 system-ui, -apple-system, 'Segoe UI', sans-serif
+    }
+
+    a {
+      color: inherit
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin: auto
+    }
+
+    header {
+      border-bottom: 1px solid var(--line)
+    }
+
+    nav {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px
+    }
+
+    .brand {
+      text-decoration: none;
+      font-weight: 750;
+      letter-spacing: .04em
+    }
+
+    .brand span {
+      color: var(--accent)
+    }
+
+    .links {
+      display: flex;
+      align-items: center;
+      gap: 26px
+    }
+
+    .links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: .94rem
+    }
+
+    .links a:hover,
+    .links a:focus-visible {
+      color: var(--accent)
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.4fr .7fr;
+      gap: 70px;
+      align-items: center;
+      padding: 100px 0 110px
+    }
+
+    .eyebrow {
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--accent)
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0
+    }
+
+    h1 {
+      font-size: clamp(3rem, 7vw, 5.7rem);
+      line-height: 1.04;
+      letter-spacing: -.055em;
+      margin: 18px 0 25px
+    }
+
+    h1 em {
+      font-style: normal;
+      color: var(--accent)
+    }
+
+    .lead {
+      font-size: 1.2rem;
+      color: var(--muted);
+      max-width: 610px
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 34px
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 650
+    }
+
+    .button.primary {
+      background: var(--accent);
+      color: #101710;
+      border-color: var(--accent)
+    }
+
+    .button:hover {
+      filter: brightness(1.12)
+    }
+
+    .portrait {
+      position: relative
+    }
+
+    .portrait img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 6px
+    }
+
+    .portrait small {
+      display: block;
+      color: var(--muted);
+      margin-top: 12px
+    }
+
+    .strip {
+      border-block: 1px solid var(--line);
+      padding: 24px 0;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px 40px
+    }
+
+    .strip strong {
+      color: var(--text)
+    }
+
+    section {
+      padding: 90px 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 20px
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 35px;
+      margin-bottom: 42px
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 4vw, 3.3rem);
+      line-height: 1.1;
+      letter-spacing: -.04em;
+      margin: 10px 0
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 600px
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 28px
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      line-height: 1.3;
+      margin: 12px 0
+    }
+
+    .card p,
+    .card li {
+      color: var(--muted)
+    }
+
+    .card p:last-child {
+      margin-bottom: 0
+    }
+
+    .tag {
+      color: var(--accent);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase
+    }
+
+    .timeline {
+      border-top: 1px solid var(--line)
+    }
+
+    .role {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 40px;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .role h3 {
+      margin: 0 0 4px
+    }
+
+    .role p {
+      color: var(--muted);
+      margin: 0
+    }
+
+    .role ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted)
+    }
+
+    .role li+li {
+      margin-top: 9px
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px
+    }
+
+    .skills span {
+      border: 1px solid var(--line);
+      padding: 9px 14px;
+      border-radius: 5px;
+      color: #dce3df
+    }
+
+    .contact {
+      background: var(--accent);
+      color: #111a10;
+      border-radius: 10px;
+      padding: 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px
+    }
+
+    .contact h2 {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1.1;
+      margin: 0 0 12px;
+      letter-spacing: -.04em
+    }
+
+    .contact p {
+      margin: 0
+    }
+
+    .contact .button {
+      background: #152019;
+      color: white;
+      border-color: #152019
+    }
+
+    .contact .button.secondary {
+      background: transparent;
+      color: #152019
+    }
+
+    footer {
+      padding: 30px 0;
+      color: var(--muted);
+      font-size: .9rem
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap
+    }
+
+    :focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 4px
+    }
+
+    @media(max-width:720px) {
+      nav {
+        padding: 18px 0;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px
+      }
+
+      .links {
+        gap: 16px;
+        flex-wrap: wrap
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 60px 0;
+        gap: 38px
+      }
+
+      .portrait {
+        max-width: 320px
+      }
+
+      .portrait img {
+        aspect-ratio: 1/1
+      }
+
+      .section-head,
+      .role {
+        grid-template-columns: 1fr;
+        gap: 15px
+      }
+
+      .grid {
+        grid-template-columns: 1fr
+      }
+
+      section {
+        padding: 65px 0
+      }
+
+      .contact {
+        padding: 30px;
+        align-items: flex-start;
+        flex-direction: column
+      }
+    }
   </style>
 </head>
+
 <body>
-<header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="#top">AKILARASU <span>P.</span></a><div class="links"><a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a href="assets/resume.pdf" download>Résumé</a></div></nav></header>
-<main id="top" class="wrap">
-  <div class="hero"><div><span class="eyebrow">Solutions delivery · Business analysis · Testing</span><h1>Turning requirements into <em>working solutions.</em></h1><p class="lead">Hi, I’m Akilarasu. I connect clients, developers and testing teams to move software from an idea to a release that’s ready for users.</p><div class="actions"><a class="button primary" href="#work">Explore my work</a><a class="button" href="assets/resume.pdf" download>Download résumé</a></div></div><div class="portrait"><img src="assets/akil.jpg" alt="Portrait of Akilarasu P"><small>Based in Nagercoil, India · Working across international teams</small></div></div>
-  <div class="strip"><span><strong>4+ years</strong> in software delivery</span><span><strong>5+ projects</strong> coordinated</span><span><strong>Banking · Kiosks · Logistics</strong></span></div>
-  <section id="about"><div class="section-head"><div><span class="eyebrow">A little about me</span><h2>Where business meets technology.</h2></div><div><p>I’m a solutions delivery professional with experience across web, mobile, enterprise, banking and kiosk applications. I enjoy making complex requirements clear and helping teams move forward together.</p><p>My work spans requirements, development coordination, functional testing, deployments and UAT handover. I bring hands-on exposure to IIS, SQL Server, Azure SQL and API validation, backed by a degree in Electrical and Electronics Engineering.</p></div></div></section>
-  <section id="experience"><div class="section-head"><div><span class="eyebrow">My journey</span><h2>Experience</h2></div><p>Working across teams and time zones to keep delivery moving, from initial requirements to validated releases.</p></div><div class="timeline"><article class="role"><div><span class="tag">Feb 2026 – Present</span><h3>Senior Executive – Solutions Delivery</h3><p>Klystron Technologies · Trivandrum</p></div><ul><li>Coordinate delivery across 5+ banking and kiosk projects, connecting onsite teams and India-based developers.</li><li>Lead daily development huddles and coordinate change requests, blockers and dependencies.</li><li>Support patch deployment, functional testing, SIT, defect resolution and UAT handover.</li><li>Prepare test cases and work with IIS, SQL Server, Azure SQL, TMAPI and Back Office.</li></ul></article><article class="role"><div><span class="tag">Aug 2022 – Jan 2026</span><h3>Technical Consultant / Business Analyst</h3><p>Agile Cyber Solutions · Nagercoil</p></div><ul><li>Collaborated with UK clients on requirements for logistics and consumer-facing applications.</li><li>Prepared user stories and acceptance criteria, supported sprint planning and release readiness.</li><li>Performed functional, regression and API testing; coordinated UAT and defect validation.</li><li>Managed support-board delivery, including estimation, client communication and effort reporting.</li></ul></article></div></section>
-  <section id="work"><div class="section-head"><div><span class="eyebrow">Selected work</span><h2>Projects &amp; domains</h2></div><p>A selection of the kinds of products and delivery challenges I’ve worked on.</p></div><div class="grid"><article class="card"><span class="tag">Banking · Kiosks</span><h3>International kiosk delivery</h3><p>Coordinating development, change requests, patches and testing across banking and kiosk projects with onsite and offshore teams.</p></article><article class="card"><span class="tag">Logistics · Web</span><h3>Pathway</h3><p>Supported a freight-forwarding platform focused on shipment visibility, connecting client requirements with development, testing and releases.</p></article><article class="card"><span class="tag">Enterprise · ERP</span><h3>Odoo project coordination</h3><p>Supported requirements, project timelines and UAT coordination across enterprise implementation projects.</p></article></div></section>
-  <section id="skills"><div class="section-head"><div><span class="eyebrow">What I bring</span><h2>Skills &amp; tools</h2></div><p>A blend of delivery coordination, practical testing and technical understanding.</p></div><div class="skills"><span>Requirements analysis</span><span>Stakeholder coordination</span><span>Solutions delivery</span><span>BRD / FRD / SRS</span><span>Functional testing</span><span>SIT &amp; UAT</span><span>Postman</span><span>SQL Server / Azure SQL</span><span>IIS</span><span>Jira &amp; Confluence</span><span>Agile</span><span>Microsoft Excel</span><span>Figma</span></div></section>
-  <section id="contact"><div class="contact"><div><span class="tag" style="color:#304827">Let’s connect</span><h2>Have a project in mind?</h2><p>I’d be happy to talk about opportunities and ideas.</p></div><div class="actions" style="margin:0"><a class="button" href="mailto:akilarasup1620@gmail.com">Email me</a><a class="button secondary" href="https://www.linkedin.com/in/akilarasu-p-b64803257/">LinkedIn</a></div></div></section>
-</main><footer><div class="wrap footer-inner"><span>© <span id="year">2026</span> Akilarasu P</span><span>Built for the work ahead.</span></div></footer><script>document.getElementById('year').textContent=new Date().getFullYear()</script>
-</body></html>
+  <header>
+    <nav class="wrap" aria-label="Main navigation"><a class="brand" href="#top">AKILARASU <span>P.</span></a>
+      <div class="links"><a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a
+          href="#skills">Skills</a><a href="#contact">Contact</a><a href="assets/resume.pdf" download>Résumé</a></div>
+    </nav>
+  </header>
+  <main id="top" class="wrap">
+    <div class="hero">
+      <div><span class="eyebrow">Solutions delivery · Business analysis · Testing</span>
+        <h1>Turning requirements into <em>working solutions.</em></h1>
+        <p class="lead">Hi, I’m Akilarasu. I connect clients, developers and testing teams to move software from an idea
+          to a release that’s ready for users.</p>
+        <div class="actions"><a class="button primary" href="#work">Explore my work</a><a class="button"
+            href="assets/resume.pdf" download>Download résumé</a></div>
+      </div>
+      <div class="portrait"><img src="assets/akil.jpg" alt="Portrait of Akilarasu P"><small>Based in Nagercoil, India ·
+          Working across international teams</small></div>
+    </div>
+    <div class="strip"><span><strong>4+ years</strong> in software delivery</span><span><strong>5+ projects</strong>
+        coordinated</span><span><strong>Banking · Kiosks · Logistics</strong></span></div>
+    <section id="about">
+      <div class="section-head">
+        <div><span class="eyebrow">A little about me</span>
+          <h2>Where business meets technology.</h2>
+        </div>
+        <div>
+          <p>I’m a solutions delivery professional with experience across web, mobile, enterprise, banking and kiosk
+            applications. I enjoy making complex requirements clear and helping teams move forward together.</p>
+          <p>My work spans requirements, development coordination, functional testing, deployments and UAT handover. I
+            bring hands-on exposure to IIS, SQL Server, Azure SQL and API validation, backed by a degree in Electrical
+            and Electronics Engineering.</p>
+        </div>
+      </div>
+    </section>
+    <section id="experience">
+      <div class="section-head">
+        <div><span class="eyebrow">My journey</span>
+          <h2>Experience</h2>
+        </div>
+        <p>Working across teams and time zones to keep delivery moving, from initial requirements to validated releases.
+        </p>
+      </div>
+      <div class="timeline">
+        <article class="role">
+          <div><span class="tag">Feb 2026 – Present</span>
+            <h3>Senior Executive – Solutions Delivery</h3>
+            <p>Klystron Technologies · Trivandrum</p>
+          </div>
+          <ul>
+            <li>Coordinate delivery across 5+ banking and kiosk projects, connecting onsite teams and India-based
+              developers.</li>
+            <li>Lead daily development huddles and coordinate change requests, blockers and dependencies.</li>
+            <li>Support patch deployment, functional testing, SIT, defect resolution and UAT handover.</li>
+            <li>Prepare test cases and work with IIS, SQL Server, Azure SQL, TMAPI and Back Office.</li>
+          </ul>
+        </article>
+        <article class="role">
+          <div><span class="tag">Aug 2022 – Jan 2026</span>
+            <h3>Technical Consultant / Business Analyst</h3>
+            <p>Agile Cyber Solutions · Nagercoil</p>
+          </div>
+          <ul>
+            <li>Collaborated with UK clients on requirements for logistics and consumer-facing applications.</li>
+            <li>Prepared user stories and acceptance criteria, supported sprint planning and release readiness.</li>
+            <li>Performed functional, regression and API testing; coordinated UAT and defect validation.</li>
+            <li>Managed support-board delivery, including estimation, client communication and effort reporting.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+    <section id="work">
+      <div class="section-head">
+        <div><span class="eyebrow">Selected work</span>
+          <h2>Projects &amp; domains</h2>
+        </div>
+        <p>A selection of the kinds of products and delivery challenges I’ve worked on.</p>
+      </div>
+      <div class="grid">
+        <article class="card"><span class="tag">Banking · Kiosks</span>
+          <h3>International kiosk delivery</h3>
+          <p>Coordinating development, change requests, patches and testing across banking and kiosk projects with
+            onsite and offshore teams.</p>
+        </article>
+        <article class="card"><span class="tag">Logistics · Web</span>
+          <h3>Pathway</h3>
+          <p>Supported a freight-forwarding platform focused on shipment visibility, connecting client requirements with
+            development, testing and releases.</p>
+        </article>
+<article class="card">
+  <span class="tag">Client support · Delivery</span>
+  <h3>Application support &amp; releases</h3>
+  <p>
+    Managed support-board delivery for UK client projects, covering
+    requirement clarification, effort estimation, testing, release
+    readiness and client communication.
+  </p>
+</article>
+        </article>
+      </div>
+    </section>
+    <section id="skills">
+      <div class="section-head">
+        <div><span class="eyebrow">What I bring</span>
+          <h2>Skills &amp; tools</h2>
+        </div>
+        <p>A blend of delivery coordination, practical testing and technical understanding.</p>
+      </div>
+      <div class="skills"><span>Requirements analysis</span><span>Stakeholder coordination</span><span>Solutions
+          delivery</span><span>BRD / FRD / SRS</span><span>Functional testing</span><span>SIT &amp;
+          UAT</span><span>Postman</span><span>SQL Server / Azure SQL</span><span>IIS</span><span>Jira &amp;
+          Confluence</span><span>Agile</span><span>Microsoft Excel</span><span>Figma</span></div>
+    </section>
+    <section id="contact">
+      <div class="contact">
+        <div><span class="tag" style="color:#304827">Let’s connect</span>
+          <h2>Have a project in mind?</h2>
+          <p>I’d be happy to talk about opportunities and ideas.</p>
+        </div>
+        <div class="actions" style="margin:0"><a class="button" href="mailto:akilarasup1620@gmail.com">Email me</a><a
+            class="button secondary" href="https://www.linkedin.com/in/akilarasu-p-b64803257/">LinkedIn</a></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner"><span>© <span id="year">2026</span> Akilarasu P</span><span>Built for the work
+        ahead.</span></div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear()</script>
+</body>
+
+</html>
