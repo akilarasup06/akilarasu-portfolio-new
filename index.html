@@ -442,49 +442,7 @@
     transform: none;
   }
 }
-  
-/* Visual refresh — self-contained, no external dependencies */
-:root{--bg:#0d1419;--panel:#17232b;--line:#30414a;--accent:#c4f078;--muted:#b9c6cc}
-body{background:radial-gradient(ellipse at 85% 0%,#20332f 0,transparent 35rem),var(--bg);overflow-x:hidden}
-header{background:#0d1419e8;position:sticky;top:0;z-index:10;backdrop-filter:blur(16px)}
-.brand{display:flex;align-items:center;gap:6px}.brand:before{content:'';width:12px;height:12px;background:var(--accent);transform:rotate(45deg);margin-right:8px;border-radius:2px}
-.links a:last-child{border:1px solid #60754e;border-radius:8px;padding:7px 14px;color:var(--accent)}
-.hero{grid-template-columns:1.35fr .75fr;gap:65px;padding:85px 0 90px}.hero:before{width:100%;height:100%;left:0;top:0;background:radial-gradient(#c4f07820 1px,transparent 1px);background-size:24px 24px;mask-image:linear-gradient(90deg,transparent 30%,#000);opacity:.6}
-.hero h1{font-size:clamp(3rem,6.5vw,5.4rem)}.eyebrow{letter-spacing:.12em}.button{border-radius:9px;transition:transform .2s,background .2s}.button:hover{transform:translateY(-2px)}
-.portrait{padding:16px;border:1px solid #53634d;border-radius:24px;background:linear-gradient(145deg,#c4f07812,#152029);box-shadow:0 24px 70px #0005}.portrait img{border-radius:14px;box-shadow:none}.portrait:after{content:'';position:absolute;right:-13px;top:38px;width:26px;height:80px;border-right:2px solid var(--accent);border-top:2px solid var(--accent);border-radius:0 12px 0 0;pointer-events:none}.portrait small{font-size:.82rem}
-.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:#18252b;border:1px solid var(--line);border-radius:14px;padding:0}.strip span{padding:22px 24px}.strip span+span{border-left:1px solid var(--line)}.strip strong{display:block;color:var(--accent);font-size:1.12rem}
-section{scroll-margin-top:105px;padding:78px 0}.section-head{align-items:end}.section-head p:last-child{margin-bottom:0}.section-head h2{margin-bottom:0}
-#about .section-head{align-items:start;margin-bottom:24px}.about-art{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:16px;background:#142129}
-.timeline{border:0;position:relative;padding-left:32px}.timeline:before{content:'';position:absolute;left:7px;top:25px;bottom:25px;width:1px;background:linear-gradient(var(--accent),#40534e)}.role{position:relative;background:linear-gradient(120deg,#1b2a31,#141e25);border:1px solid var(--line);border-radius:14px;padding:28px;margin-bottom:16px}.role:before{content:'';position:absolute;left:-32px;top:35px;width:13px;height:13px;border:2px solid var(--accent);background:var(--bg);border-radius:50%}.role h3{margin-top:8px}.role li::marker{color:var(--accent)}
-.grid{gap:18px;grid-template-columns:repeat(6,minmax(0,1fr))}.card{grid-column:span 2;padding:20px 22px 26px;border-radius:16px;background:linear-gradient(150deg,#1c2b33,#141e25);overflow:hidden}.card:nth-child(n+4){grid-column:span 3}.card:before{display:none}.card-art{display:block;width:100%;height:132px;margin-bottom:22px;border-radius:10px;background:#101c23;border:1px solid #344a50}.card h3{font-size:1.28rem}.card .tag{font-size:.71rem}.card:hover{box-shadow:0 16px 35px #0003}
-.skills{gap:12px}.skills span{border-radius:8px;background:#17242b;padding:12px 16px}.skills span:before{content:'';display:inline-block;width:6px;height:6px;background:var(--accent);border-radius:50%;margin-right:10px;vertical-align:middle}
-.contact{position:relative;overflow:hidden;background:linear-gradient(120deg,#d5f5a1,#a9d76c);border-radius:20px;isolation:isolate}.contact:before{content:'';position:absolute;z-index:-1;right:-100px;top:-140px;width:400px;height:400px;border:1px solid #30482735;border-radius:50%;box-shadow:0 0 0 35px #3048270d,0 0 0 70px #3048270d,0 0 0 105px #3048270d}.contact .actions{flex-shrink:0}
-@media(max-width:900px){.hero{gap:32px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card,.card:nth-child(n+4){grid-column:span 1}.card:last-child{grid-column:1/-1}.contact{flex-wrap:wrap}}
-@media(max-width:720px){header{position:relative}.hero{grid-template-columns:1fr;padding:55px 0;gap:36px}.portrait{max-width:340px}.strip{grid-template-columns:1fr}.strip span+span{border-left:0;border-top:1px solid var(--line)}.strip span{padding:15px 20px}section{padding:55px 0;scroll-margin-top:20px}.grid{grid-template-columns:1fr}.card:last-child{grid-column:auto}.role{padding:20px;gap:18px}.timeline{padding-left:25px}.role:before{left:-25px}.timeline:before{left:6px}.contact{padding:28px}.contact .actions{flex-shrink:1}.about-art{min-height:100px}.links{gap:12px 18px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button,.card{transition:none}.button:hover,.card:hover{transform:none}}
-
-/* Editorial refinement */
-body{background:var(--bg)}
-.hero:before,.portrait:after,.contact:before,.skills span:before{display:none}
-.portrait{padding:9px;border-radius:15px;background:var(--panel);box-shadow:none;border-color:var(--line)}
-.portrait img{border-radius:9px}
-#about .section-head{margin-bottom:0}
-section{scroll-margin-top:110px}
-.role,.card{background:var(--panel);box-shadow:none}
-.card{padding:0 24px 26px;border-radius:12px;transition:border-color .2s}
-.card:hover{transform:none;box-shadow:none;border-color:#63766a}
-.project-photo{margin:0 -24px 23px;aspect-ratio:16/9;overflow:hidden;background:#26343a;border-bottom:1px solid var(--line)}
-.project-photo[hidden]{display:none}
-.project-photo img{display:block;width:100%;height:100%;object-fit:cover}
-.card:has(.project-photo[hidden]){padding-top:24px}
-.card:nth-child(n+4) .project-photo{aspect-ratio:2.35/1}
-.card .tag{letter-spacing:.07em;color:#b9d99b}
-.skills span{background:transparent;border-radius:6px}
-.contact{background:#c4f078;border-radius:12px}
-@media(max-width:900px){.card:nth-child(n+4) .project-photo{aspect-ratio:16/9}}
-@media(max-width:720px){section{scroll-margin-top:20px}}
-
-</style>
+  </style>
 </head>
 
 <body>
@@ -520,7 +478,6 @@ section{scroll-margin-top:110px}
             and Electronics Engineering.</p>
         </div>
       </div>
-
     </section>
     <section id="experience">
       <div class="section-head">
@@ -574,7 +531,6 @@ section{scroll-margin-top:110px}
   <div class="grid">
 
     <article class="card">
-<div class="project-photo"><img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&amp;fit=crop&amp;w=1000&amp;q=82" alt="Banking and payment technology (illustrative photograph)" width="1000" height="560" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true"></div>
       <span class="tag">Banking · Kiosks</span>
       <h3>Banking &amp; kiosk delivery</h3>
       <p>
@@ -585,7 +541,6 @@ section{scroll-margin-top:110px}
     </article>
 
     <article class="card">
-<div class="project-photo"><img src="https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&amp;fit=crop&amp;w=1000&amp;q=82" alt="Commercial freight and shipping (illustrative photograph)" width="1000" height="560" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true"></div>
       <span class="tag">Logistics · Web</span>
       <h3>Pathway freight platform</h3>
       <p>
@@ -596,7 +551,6 @@ section{scroll-margin-top:110px}
     </article>
 
     <article class="card">
-<div class="project-photo"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&amp;fit=crop&amp;w=1000&amp;q=82" alt="Software testing workspace (illustrative photograph)" width="1000" height="560" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true"></div>
       <span class="tag">Testing · Quality</span>
       <h3>Functional testing &amp; UAT</h3>
       <p>
@@ -607,7 +561,6 @@ section{scroll-margin-top:110px}
     </article>
 
     <article class="card">
-<div class="project-photo"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=1000&amp;q=82" alt="Enterprise server infrastructure (illustrative photograph)" width="1000" height="560" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true"></div>
       <span class="tag">Deployment · Technical support</span>
       <h3>Application deployment</h3>
       <p>
@@ -618,7 +571,6 @@ section{scroll-margin-top:110px}
     </article>
 
     <article class="card">
-<div class="project-photo"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=1000&amp;q=82" alt="Team collaboration (illustrative photograph)" width="1000" height="560" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true"></div>
       <span class="tag">Client support · Releases</span>
       <h3>Support &amp; release coordination</h3>
       <p>
