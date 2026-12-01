@@ -462,6 +462,28 @@ section{scroll-margin-top:105px;padding:78px 0}.section-head{align-items:end}.se
 @media(max-width:900px){.hero{gap:32px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card,.card:nth-child(n+4){grid-column:span 1}.card:last-child{grid-column:1/-1}.contact{flex-wrap:wrap}}
 @media(max-width:720px){header{position:relative}.hero{grid-template-columns:1fr;padding:55px 0;gap:36px}.portrait{max-width:340px}.strip{grid-template-columns:1fr}.strip span+span{border-left:0;border-top:1px solid var(--line)}.strip span{padding:15px 20px}section{padding:55px 0;scroll-margin-top:20px}.grid{grid-template-columns:1fr}.card:last-child{grid-column:auto}.role{padding:20px;gap:18px}.timeline{padding-left:25px}.role:before{left:-25px}.timeline:before{left:6px}.contact{padding:28px}.contact .actions{flex-shrink:1}.about-art{min-height:100px}.links{gap:12px 18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button,.card{transition:none}.button:hover,.card:hover{transform:none}}
+
+/* Editorial refinement */
+body{background:var(--bg)}
+.hero:before,.portrait:after,.contact:before,.skills span:before{display:none}
+.portrait{padding:9px;border-radius:15px;background:var(--panel);box-shadow:none;border-color:var(--line)}
+.portrait img{border-radius:9px}
+#about .section-head{margin-bottom:0}
+section{scroll-margin-top:110px}
+.role,.card{background:var(--panel);box-shadow:none}
+.card{padding:0 24px 26px;border-radius:12px;transition:border-color .2s}
+.card:hover{transform:none;box-shadow:none;border-color:#63766a}
+.project-photo{margin:0 -24px 23px;aspect-ratio:16/9;overflow:hidden;background:#26343a;border-bottom:1px solid var(--line)}
+.project-photo[hidden]{display:none}
+.project-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.card:has(.project-photo[hidden]){padding-top:24px}
+.card:nth-child(n+4) .project-photo{aspect-ratio:2.35/1}
+.card .tag{letter-spacing:.07em;color:#b9d99b}
+.skills span{background:transparent;border-radius:6px}
+.contact{background:#c4f078;border-radius:12px}
+@media(max-width:900px){.card:nth-child(n+4) .project-photo{aspect-ratio:16/9}}
+@media(max-width:720px){section{scroll-margin-top:20px}}
+
 </style>
 </head>
 
@@ -498,7 +520,7 @@ section{scroll-margin-top:105px;padding:78px 0}.section-head{align-items:end}.se
             and Electronics Engineering.</p>
         </div>
       </div>
-<svg class="about-art" viewBox="0 0 1000 155" aria-hidden="true" focusable="false"><g fill="none" stroke="#405b59" stroke-width="1.5" stroke-dasharray="5 7"><path d="M170 78H830"/><path d="M170 78Q330 -25 500 78T830 78"/><path d="M170 78Q330 180 500 78T830 78"/></g><g fill="#203630" stroke="#c4f078" stroke-width="2"><rect x="120" y="30" width="100" height="96" rx="18"/><rect x="450" y="30" width="100" height="96" rx="18"/><rect x="780" y="30" width="100" height="96" rx="18"/></g><g fill="none" stroke="#c4f078" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M145 53h50v38h-25l-15 12V91h-10zM155 65h30m-30 12h22M470 54h60v45h-60zM470 65h60m-43 10-7 7 7 7m26-14 7 7-7 7M804 55h52v47h-52zM815 79l10 10 20-23"/></g><g fill="#c4f078"><circle cx="335" cy="78" r="5"/><circle cx="665" cy="78" r="5"/></g></svg>
+
     </section>
     <section id="experience">
       <div class="section-head">
@@ -552,7 +574,7 @@ section{scroll-margin-top:105px;padding:78px 0}.section-head{align-items:end}.se
   <div class="grid">
 
     <article class="card">
-<svg class="card-art" viewBox="0 0 300 145" aria-hidden="true" focusable="false"><g stroke="#344a50" opacity=".55" stroke-width=".7"><path d="M0 0v145"/><path d="M25 0v145"/><path d="M50 0v145"/><path d="M75 0v145"/><path d="M100 0v145"/><path d="M125 0v145"/><path d="M150 0v145"/><path d="M175 0v145"/><path d="M200 0v145"/><path d="M225 0v145"/><path d="M250 0v145"/><path d="M275 0v145"/><path d="M300 0v145"/><path d="M0 0h300"/><path d="M0 25h300"/><path d="M0 50h300"/><path d="M0 75h300"/><path d="M0 100h300"/><path d="M0 125h300"/></g><g fill="none" stroke="#c4f078" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="105" y="20" width="82" height="103" rx="8"/><rect x="116" y="32" width="60" height="39" rx="3"/><path d="M126 53h40M128 85h36M135 96h22M146 123v10M115 133h62"/><rect x="194" y="72" width="42" height="28" rx="4" fill="#243c38"/><path d="M194 81h42M70 75h35"/></g></svg>
+<div class="project-photo"><img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&amp;fit=crop&amp;w=1000&amp;q=82" alt="Banking and payment technology (illustrative photograph)" width="1000" height="560" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true"></div>
       <span class="tag">Banking · Kiosks</span>
       <h3>Banking &amp; kiosk delivery</h3>
       <p>
@@ -563,7 +585,7 @@ section{scroll-margin-top:105px;padding:78px 0}.section-head{align-items:end}.se
     </article>
 
     <article class="card">
-<svg class="card-art" viewBox="0 0 300 145" aria-hidden="true" focusable="false"><g stroke="#344a50" opacity=".55" stroke-width=".7"><path d="M0 0v145"/><path d="M25 0v145"/><path d="M50 0v145"/><path d="M75 0v145"/><path d="M100 0v145"/><path d="M125 0v145"/><path d="M150 0v145"/><path d="M175 0v145"/><path d="M200 0v145"/><path d="M225 0v145"/><path d="M250 0v145"/><path d="M275 0v145"/><path d="M300 0v145"/><path d="M0 0h300"/><path d="M0 25h300"/><path d="M0 50h300"/><path d="M0 75h300"/><path d="M0 100h300"/><path d="M0 125h300"/></g><g fill="none" stroke="#c4f078" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M50 105h220M70 85h140l-18 22H88z"/><rect x="90" y="54" width="45" height="30" rx="2"/><rect x="138" y="54" width="45" height="30" rx="2"/><rect x="114" y="22" width="45" height="30" rx="2"/><path d="M105 60v18m15-18v18m33-18v18m15-18v18M45 119q15-8 30 0t30 0t30 0t30 0t30 0t30 0t30 0"/></g></svg>
+<div class="project-photo"><img src="https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&amp;fit=crop&amp;w=1000&amp;q=82" alt="Commercial freight and shipping (illustrative photograph)" width="1000" height="560" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true"></div>
       <span class="tag">Logistics · Web</span>
       <h3>Pathway freight platform</h3>
       <p>
@@ -574,7 +596,7 @@ section{scroll-margin-top:105px;padding:78px 0}.section-head{align-items:end}.se
     </article>
 
     <article class="card">
-<svg class="card-art" viewBox="0 0 300 145" aria-hidden="true" focusable="false"><g stroke="#344a50" opacity=".55" stroke-width=".7"><path d="M0 0v145"/><path d="M25 0v145"/><path d="M50 0v145"/><path d="M75 0v145"/><path d="M100 0v145"/><path d="M125 0v145"/><path d="M150 0v145"/><path d="M175 0v145"/><path d="M200 0v145"/><path d="M225 0v145"/><path d="M250 0v145"/><path d="M275 0v145"/><path d="M300 0v145"/><path d="M0 0h300"/><path d="M0 25h300"/><path d="M0 50h300"/><path d="M0 75h300"/><path d="M0 100h300"/><path d="M0 125h300"/></g><g fill="none" stroke="#c4f078" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="95" y="20" width="100" height="110" rx="8"/><rect x="120" y="14" width="50" height="16" rx="5" fill="#243c38"/><path d="m110 49 6 6 10-12m-16 33 6 6 10-12m-16 33 6 6 10-12M139 50h39M139 77h39M139 104h28"/><circle cx="215" cy="94" r="22" fill="#243c38"/><path d="m204 94 8 8 14-16"/></g></svg>
+<div class="project-photo"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&amp;fit=crop&amp;w=1000&amp;q=82" alt="Software testing workspace (illustrative photograph)" width="1000" height="560" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true"></div>
       <span class="tag">Testing · Quality</span>
       <h3>Functional testing &amp; UAT</h3>
       <p>
@@ -585,7 +607,7 @@ section{scroll-margin-top:105px;padding:78px 0}.section-head{align-items:end}.se
     </article>
 
     <article class="card">
-<svg class="card-art" viewBox="0 0 300 145" aria-hidden="true" focusable="false"><g stroke="#344a50" opacity=".55" stroke-width=".7"><path d="M0 0v145"/><path d="M25 0v145"/><path d="M50 0v145"/><path d="M75 0v145"/><path d="M100 0v145"/><path d="M125 0v145"/><path d="M150 0v145"/><path d="M175 0v145"/><path d="M200 0v145"/><path d="M225 0v145"/><path d="M250 0v145"/><path d="M275 0v145"/><path d="M300 0v145"/><path d="M0 0h300"/><path d="M0 25h300"/><path d="M0 50h300"/><path d="M0 75h300"/><path d="M0 100h300"/><path d="M0 125h300"/></g><g fill="none" stroke="#c4f078" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="55" y="25" width="108" height="82" rx="6"/><path d="M55 43h108m-91 15 12 10-12 10m20 0h23M109 107v15m-25 0h50M163 66h28"/><ellipse cx="222" cy="45" rx="30" ry="11" fill="#243c38"/><path d="M192 45v60c0 15 60 15 60 0V45M192 65c0 15 60 15 60 0M192 85c0 15 60 15 60 0"/></g></svg>
+<div class="project-photo"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=1000&amp;q=82" alt="Enterprise server infrastructure (illustrative photograph)" width="1000" height="560" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true"></div>
       <span class="tag">Deployment · Technical support</span>
       <h3>Application deployment</h3>
       <p>
@@ -596,7 +618,7 @@ section{scroll-margin-top:105px;padding:78px 0}.section-head{align-items:end}.se
     </article>
 
     <article class="card">
-<svg class="card-art" viewBox="0 0 300 145" aria-hidden="true" focusable="false"><g stroke="#344a50" opacity=".55" stroke-width=".7"><path d="M0 0v145"/><path d="M25 0v145"/><path d="M50 0v145"/><path d="M75 0v145"/><path d="M100 0v145"/><path d="M125 0v145"/><path d="M150 0v145"/><path d="M175 0v145"/><path d="M200 0v145"/><path d="M225 0v145"/><path d="M250 0v145"/><path d="M275 0v145"/><path d="M300 0v145"/><path d="M0 0h300"/><path d="M0 25h300"/><path d="M0 50h300"/><path d="M0 75h300"/><path d="M0 100h300"/><path d="M0 125h300"/></g><g fill="none" stroke="#c4f078" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="52" y="27" width="86" height="57" rx="7"/><path d="m70 84-8 15 25-15M68 45h54M68 59h40M138 55h42"/><rect x="180" y="35" width="75" height="83" rx="7"/><path d="M194 53h46M194 67h46M194 81h26m-26 19 8 7 14-16"/><circle cx="155" cy="55" r="4" fill="#c4f078"/></g></svg>
+<div class="project-photo"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=1000&amp;q=82" alt="Team collaboration (illustrative photograph)" width="1000" height="560" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true"></div>
       <span class="tag">Client support · Releases</span>
       <h3>Support &amp; release coordination</h3>
       <p>
